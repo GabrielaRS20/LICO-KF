@@ -1,0 +1,266 @@
+/* Global layout */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  margin: 0;
+  background: #0f172a;
+  color: #e5e7eb;
+}
+
+/* Top bar */
+.top-bar {
+  background: #111827;
+  border-bottom: 1px solid #1f2933;
+  padding: 12px 24px;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f97316, #fb7185);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: white;
+  font-size: 20px;
+}
+
+.site-title {
+  font-size: 20px;
+  margin: 0;
+}
+
+.site-subtitle {
+  margin: 0;
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+/* Main layout */
+.main-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  padding: 24px;
+}
+
+@media (max-width: 900px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Sections */
+.products-section h2,
+.sidebar h2 {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+/* Product grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.product-card {
+  background: #020617;
+  border-radius: 15px;
+  padding: 10px;
+  border: 1px solid #111827;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 📌 FIX de imágenes — versión corregida */
+.product-image-wrapper {
+  width: 100%;
+  height: 160px;        /* Ajusta este valor si las quieres más pequeñas o grandes */
+  border-radius: 10px;
+  overflow: hidden;
+  background: #020617;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-image {
+  max-height: 100%;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;    /* Esto evita recortes y hace que se vea completa */
+  display: block;
+}
+
+/* Text */
+.product-name {
+  font-size: 15px;
+  margin: 4px 0 0;
+}
+
+.product-price {
+  margin: 0;
+  color: #f97316;
+  font-weight: 600;
+}
+
+/* Controls */
+.product-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+
+.product-controls input[type="number"] {
+  width: 60px;
+  padding: 4px;
+  border-radius: 6px;
+  border: 1px solid #374151;
+  background: #020617;
+  color: #e5e7eb;
+}
+
+/* Buttons */
+button {
+  cursor: pointer;
+  border-radius: 8px;
+  border: none;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.add-btn {
+  background: #22c55e;
+  color: #022c22;
+}
+
+.add-btn:hover {
+  filter: brightness(1.1);
+}
+
+.primary-btn {
+  width: 100%;
+  background: #3b82f6;
+  color: white;
+  padding: 10px 14px;
+  margin-top: 8px;
+}
+
+.primary-btn:hover {
+  filter: brightness(1.05);
+}
+
+/* Sidebar (cart + form) */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cart-section,
+.order-section {
+  background: #020617;
+  border-radius: 12px;
+  padding: 14px;
+  border: 1px solid #111827;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.cart-item {
+  border-bottom: 1px solid #111827;
+  padding: 6px 0;
+  font-size: 13px;
+}
+
+.cart-item:last-child {
+  border-bottom: none;
+}
+
+.cart-item-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+.cart-item-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #9ca3af;
+  margin-top: 2px;
+}
+
+.remove-btn {
+  margin-top: 4px;
+  background: #ef4444;
+  color: white;
+  padding: 3px 8px;
+  font-size: 11px;
+}
+
+.cart-total {
+  margin-top: 8px;
+}
+
+/* Form */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+input[type="text"],
+textarea {
+  border-radius: 8px;
+  border: 1px solid #374151;
+  padding: 6px 8px;
+  background: #020617;
+  color: #e5e7eb;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #6b7280;
+}
+
+/* Age warning */
+.age-warning {
+  font-size: 11px;
+  color: #facc15;
+  margin-top: 6px;
+}
+
+/* Footer */
+.footer {
+  border-top: 1px solid #111827;
+  text-align: center;
+  padding: 10px 16px 14px;
+  font-size: 12px;
+  color: #9ca3af;
+}
