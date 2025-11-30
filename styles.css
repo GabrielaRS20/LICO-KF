@@ -343,7 +343,6 @@ button {
   font-size: 13px;
   font-weight: 500;
   border: none;
-  cursor: pointer;
 }
 
 .secondary-btn:hover {
@@ -462,6 +461,51 @@ textarea::placeholder {
 
 
 /* ============================
+   BOTÓN FLOTANTE DE CARRITO
+   ============================ */
+
+.floating-cart-btn {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 999;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  background: #f97316;      /* Orange */
+  color: #0b1120;
+  border-radius: 999px;
+  padding: 10px 14px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+  border: 1px solid #fdba74;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.floating-cart-icon {
+  font-size: 16px;
+}
+
+.floating-cart-label {
+  white-space: nowrap;
+}
+
+.floating-cart-badge {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #111827;
+  color: #f9fafb;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* ============================
    FOOTER
    ============================ */
 
@@ -496,5 +540,12 @@ textarea::placeholder {
   .nav-links {
     width: 100%;
     justify-content: flex-start;
+  }
+
+  /* En móvil el botón flotante se estira un poco y se centra */
+  .floating-cart-btn {
+    left: 16px;
+    right: 16px;
+    justify-content: center;
   }
 }

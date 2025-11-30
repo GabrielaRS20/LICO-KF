@@ -96,17 +96,24 @@ function addToCart(productId) {
 
 
 // ============================
-// ACTUALIZAR BADGE DEL CARRITO
+// ACTUALIZAR BADGES DEL CARRITO
 // ============================
-// Actualiza el número que aparece en la pestaña "Mi pedido"
-// con la cantidad total de unidades en el carrito.
+// Actualiza los números que aparecen:
+// - en la pestaña "Mi pedido" (header)
+// - en el botón flotante
 function updateCartBadge() {
-  const badge = document.getElementById("cart-count-badge");
-  if (!badge) return;
+  const headerBadge = document.getElementById("cart-count-badge");
+  const floatingBadge = document.getElementById("floating-cart-count");
 
   // Sumar las cantidades de todos los productos del carrito
   const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
-  badge.textContent = totalItems;
+
+  if (headerBadge) {
+    headerBadge.textContent = totalItems;
+  }
+  if (floatingBadge) {
+    floatingBadge.textContent = totalItems;
+  }
 }
 
 
@@ -162,7 +169,7 @@ function renderCart() {
   // Mostrar el total acumulado
   totalEl.textContent = total;
 
-  // Actualizar badge del carrito en la barra de navegación
+  // Actualizar badges del carrito (header + flotante)
   updateCartBadge();
 }
 
@@ -329,5 +336,36 @@ document.addEventListener("DOMContentLoaded", () => {
   const clearBtn = document.getElementById("clear-form-btn");
   if (clearBtn) {
     clearBtn.addEventListener("click", clearOrderForm);
+  }
+
+  // Botón flotante de carrito: abre la vista "Mi pedido"
+  const floatingCartBtn = document.getElementById("floating-cart");
+  if (floatingCartBtn) {
+    floatingCartBtn.addEventListener("click", () => {
+      const navLinks = document.querySelectorAll(".nav-link");
+      const views = document.querySelectorAll(".view");
+
+      // Activar pestaña "Mi pedido" en el header
+      navLinks.forEach((link) => {
+        const targetId = link.dataset.target;
+        if (targetId === "order-view") {
+          link.classList.add("nav-link-active");
+        } else {
+          link.classList.remove("nav-link-active");
+        }
+      });
+
+      // Mostrar solo la vista "Mi pedido"
+      views.forEach((view) => {
+        if (view.id === "order-view") {
+          view.classList.add("active-view");
+        } else {
+          view.classList.remove("active-view");
+        }
+      });
+
+      // Scroll hacia arriba para mejor experiencia en móvil
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
   }
 });
