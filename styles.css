@@ -36,14 +36,14 @@ body {
   gap: 16px;
 }
 
-/* Zona del logo y el texto */
+/* Zona del logo/título */
 .logo-area {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-/* Estilos del logo circular */
+/* Estilos del logo circular (ya no se usa en el header pero se deja por si acaso) */
 .logo-img {
   width: 44px;
   height: 44px;
@@ -127,10 +127,19 @@ body {
   padding: 24px 16px;
 }
 
-/* Contenedor interno centrado */
-.hero-content {
+/* New hero layout: text + logo */
+.hero-inner {
   max-width: 1200px;
   margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+/* Contenido de texto del hero */
+.hero-content {
+  max-width: 600px;
 }
 
 /* Título del hero */
@@ -158,6 +167,18 @@ body {
 
 .hero-highlights li {
   margin-bottom: 4px;
+}
+
+/* Logo shown on the right side of hero */
+.hero-logo img {
+  max-width: 220px;
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 999px;
+  border: 2px solid #1f2937;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+  background: #020617;
 }
 
 
@@ -222,15 +243,13 @@ body {
   gap: 8px;
 }
 
-/* Contenedor de la imagen del producto
-   -> Ahora todas las imágenes tienen el mismo formato 3:4
-      y un pequeño padding interno. */
+/* Contenedor de la imagen del producto */
 .product-image-wrapper {
   width: 100%;
-  aspect-ratio: 3 / 4;      /* Todas las fotos usan el mismo alto/ancho visual */
+  aspect-ratio: 3 / 4;
   border-radius: 10px;
   overflow: hidden;
-  background: #020617;      /* Fondo oscuro detrás de la imagen */
+  background: #020617;
   padding: 8px;
   display: flex;
   align-items: center;
@@ -241,7 +260,7 @@ body {
 .product-image {
   width: 100%;
   height: 100%;
-  object-fit: contain;      /* Ajusta la botella sin deformarla ni cortarla */
+  object-fit: contain;
   display: block;
 }
 
@@ -315,9 +334,9 @@ button {
 
 /* Botón secundario: "Limpiar datos del formulario" */
 .secondary-btn {
-  width: 100%;                 /* Que ocupe el mismo ancho que el botón principal */
-  background: #374151;         /* Gris oscuro */
-  color: #e5e7eb;              /* Texto claro */
+  width: 100%;
+  background: #374151;
+  color: #e5e7eb;
   padding: 8px 14px;
   margin-top: 6px;
   border-radius: 8px;
@@ -328,7 +347,7 @@ button {
 }
 
 .secondary-btn:hover {
-  filter: brightness(1.05);    /* Ligero efecto al pasar el mouse */
+  filter: brightness(1.05);
 }
 
 
@@ -365,26 +384,22 @@ button {
    DETALLE DEL CARRITO
    ============================ */
 
-/* Cada ítem del carrito */
 .cart-item {
   border-bottom: 1px solid #111827;
   padding: 6px 0;
   font-size: 13px;
 }
 
-/* Quitamos borde al último ítem */
 .cart-item:last-child {
   border-bottom: none;
 }
 
-/* Encabezado del ítem: nombre y subtotal */
 .cart-item-header {
   display: flex;
   justify-content: space-between;
   font-weight: 600;
 }
 
-/* Info adicional: cantidad y precio unitario */
 .cart-item-meta {
   display: flex;
   justify-content: space-between;
@@ -393,16 +408,14 @@ button {
   margin-top: 2px;
 }
 
-/* Botón para quitar producto del carrito */
 .remove-btn {
   margin-top: 4px;
-  background: #ef4444;  /* Rojo */
+  background: #ef4444;
   color: white;
   padding: 3px 8px;
   font-size: 11px;
 }
 
-/* Línea del total del carrito */
 .cart-total {
   margin-top: 8px;
 }
@@ -412,7 +425,6 @@ button {
    FORMULARIO DE DATOS
    ============================ */
 
-/* Cada campo del formulario (label + input/textarea) */
 .form-field {
   display: flex;
   flex-direction: column;
@@ -421,7 +433,6 @@ button {
   font-size: 13px;
 }
 
-/* Campos de texto y textarea */
 input[type="text"],
 textarea {
   border-radius: 8px;
@@ -433,19 +444,16 @@ textarea {
   font-size: 13px;
 }
 
-/* Altura mínima del textarea */
 textarea {
   resize: vertical;
   min-height: 70px;
 }
 
-/* Color de los placeholders */
 input::placeholder,
 textarea::placeholder {
   color: #6b7280;
 }
 
-/* Texto de advertencia de mayoría de edad */
 .age-warning {
   font-size: 11px;
   color: #facc15;
@@ -488,6 +496,5 @@ textarea::placeholder {
   .nav-links {
     width: 100%;
     justify-content: flex-start;
-    flex-wrap: wrap;
   }
 }

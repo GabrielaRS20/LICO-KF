@@ -15,24 +15,13 @@
 <body>
   <!--
     HEADER PRINCIPAL
-    Contiene el logo, el nombre de la licorera y el menú de navegación
+    Contiene el nombre de la licorera y el menú de navegación
     con las pestañas "Catálogo" y "Mi pedido".
   -->
   <header class="top-bar">
     <div class="top-bar-inner">
-      <!-- Área del logo y título -->
+      <!-- Área del título (sin logo) -->
       <div class="logo-area">
-        <!--
-          Imagen del logo.
-          Si la imagen local (img/licorera-logo.png) no se carga, se muestra un placeholder.
-          Cambia src="img/licorera-logo.png" por la ruta/nombre de tu logo.
-        -->
-        <img
-          src="img/LG.png"
-          alt="Logo Licorera KF"
-          class="logo-img"
-          onerror="this.src='https://via.placeholder.com/80x80?text=KF';"
-        >
         <div>
           <h1 class="site-title">Licorera KF</h1>
           <p class="site-subtitle">Pedidos por WhatsApp · Solo mayores de 18 años</p>
@@ -64,20 +53,30 @@
 
   <!--
     SECCIÓN "HERO"
-    Es una franja de bienvenida con un título, descripción breve
-    y algunos puntos destacados del servicio.
+    Franja de bienvenida con texto a la izquierda y el logo a la derecha.
   -->
   <section class="hero">
-    <div class="hero-content">
-      <h2>Tu licorera de confianza, directo a la puerta</h2>
-      <p>
-        Explora nuestro catálogo de licores, arma tu carrito y envía tu pedido por WhatsApp en segundos.
-      </p>
-      <ul class="hero-highlights">
-        <li>✔ Entrega a domicilio en la zona definida</li>
-        <li>✔ Pagos contra entrega</li>
-        <li>✔ Servicio exclusivo para mayores de 18 años</li>
-      </ul>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <h2>Tu licorera de confianza, directo a la puerta</h2>
+        <p>
+          Explora nuestro catálogo de licores, arma tu carrito y envía tu pedido por WhatsApp en segundos.
+        </p>
+        <ul class="hero-highlights">
+          <li>✔ Entrega a domicilio en la zona definida</li>
+          <li>✔ Pagos contra entrega</li>
+          <li>✔ Servicio exclusivo para mayores de 18 años</li>
+        </ul>
+      </div>
+
+      <!-- Logo en el lado derecho del hero -->
+      <div class="hero-logo">
+        <img
+          src="img/LG.png"
+          alt="Logo Licorera KF"
+          onerror="this.src='https://via.placeholder.com/220x220?text=KF';"
+        >
+      </div>
     </div>
   </section>
 
