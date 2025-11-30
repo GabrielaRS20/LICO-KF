@@ -469,37 +469,36 @@ textarea::placeholder {
   right: 16px;
   bottom: 16px;
   z-index: 999;
-  display: inline-flex;
+  width: 52px;
+  height: 52px;
+  display: none;               /* JS lo mostrará solo en el catálogo */
   align-items: center;
-  gap: 8px;
+  justify-content: center;
 
-  background: #f97316;      /* Orange */
+  background: #f97316;         /* Naranja */
   color: #0b1120;
-  border-radius: 999px;
-  padding: 10px 14px;
+  border-radius: 999px;        /* Botón redondo */
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
   border: 1px solid #fdba74;
-  font-size: 13px;
-  font-weight: 600;
 }
 
 .floating-cart-icon {
-  font-size: 16px;
+  font-size: 24px;
 }
 
-.floating-cart-label {
-  white-space: nowrap;
-}
-
+/* Badge en la esquina superior derecha del botón */
 .floating-cart-badge {
-  min-width: 22px;
-  height: 22px;
-  padding: 0 6px;
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
   border-radius: 999px;
-  background: #111827;
+  background: #ef4444;
   color: #f9fafb;
   font-size: 11px;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
 }
@@ -540,12 +539,5 @@ textarea::placeholder {
   .nav-links {
     width: 100%;
     justify-content: flex-start;
-  }
-
-  /* En móvil el botón flotante se estira un poco y se centra */
-  .floating-cart-btn {
-    left: 16px;
-    right: 16px;
-    justify-content: center;
   }
 }

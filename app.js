@@ -272,6 +272,22 @@ function setCurrentYear() {
 
 
 // ============================
+// VISIBILIDAD DEL CARRITO FLOTANTE
+// ============================
+// Muestra u oculta el botón flotante según la vista activa.
+function setFloatingCartVisibility(activeViewId) {
+  const floatingCartBtn = document.getElementById("floating-cart");
+  if (!floatingCartBtn) return;
+
+  if (activeViewId === "catalog-view") {
+    floatingCartBtn.style.display = "flex";
+  } else {
+    floatingCartBtn.style.display = "none";
+  }
+}
+
+
+// ============================
 // NAVEGACIÓN ENTRE VISTAS
 // ============================
 // Configura el comportamiento de las pestañas del menú:
@@ -302,7 +318,10 @@ function setupNavigation() {
         }
       });
 
-      // 3) Opcional: hacer scroll hacia arriba para mejor experiencia
+      // 3) Mostrar u ocultar el carrito flotante según la vista
+      setFloatingCartVisibility(targetId);
+
+      // 4) Hacer scroll hacia arriba para mejor experiencia
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
   });
@@ -325,6 +344,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Configurar la navegación entre las vistas (Catálogo / Mi pedido)
   setupNavigation();
+
+  // Al inicio estamos en la vista de catálogo
+  setFloatingCartVisibility("catalog-view");
 
   // Asociar el botón de "Enviar pedido por WhatsApp" a la función sendOrder()
   const sendBtn = document.getElementById("send-order-btn");
@@ -363,6 +385,9 @@ document.addEventListener("DOMContentLoaded", () => {
           view.classList.remove("active-view");
         }
       });
+
+      // Ocultar el botón flotante en la vista de pedido
+      setFloatingCartVisibility("order-view");
 
       // Scroll hacia arriba para mejor experiencia en móvil
       window.scrollTo({ top: 0, behavior: "smooth" });
