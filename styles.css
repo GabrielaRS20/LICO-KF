@@ -1,80 +1,216 @@
-/* Global layout */
+/* ============================
+   ESTILOS GENERALES
+   ============================ */
+
+/* Asegura que el padding y borde se incluyan dentro del ancho/alto total */
 * {
   box-sizing: border-box;
 }
 
+/* Estilos base del body: fuente, color de fondo y texto */
 body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   margin: 0;
-  background: #0f172a;
-  color: #e5e7eb;
+  background: #0f172a;   /* Fondo oscuro tipo "night mode" */
+  color: #e5e7eb;        /* Texto gris claro */
 }
 
-/* Top bar */
+
+/* ============================
+   HEADER Y BARRA SUPERIOR
+   ============================ */
+
 .top-bar {
-  background: #111827;
+  background: #111827;             /* Color del header */
   border-bottom: 1px solid #1f2933;
-  padding: 12px 24px;
+  padding: 12px 16px;
 }
 
+/* Contenedor interno para centrar el contenido y limitar el ancho */
+.top-bar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Zona del logo y el texto */
 .logo-area {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-.logo-circle {
-  width: 40px;
-  height: 40px;
+/* Estilos del logo circular */
+.logo-img {
+  width: 44px;
+  height: 44px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #f97316, #fb7185);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-  color: white;
-  font-size: 20px;
+  object-fit: cover;
+  border: 2px solid #1f2937;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.9);
 }
 
+/* Título principal "Licorera KF" */
 .site-title {
   font-size: 20px;
   margin: 0;
 }
 
+/* Subtítulo bajo el nombre de la licorera */
 .site-subtitle {
   margin: 0;
   font-size: 12px;
   color: #9ca3af;
 }
 
-/* Main layout */
-.main-layout {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 24px;
-  padding: 24px;
+
+/* ============================
+   NAVEGACIÓN (Pestañas)
+   ============================ */
+
+.nav-links {
+  display: flex;
+  gap: 8px;
 }
 
-@media (max-width: 900px) {
-  .main-layout {
-    grid-template-columns: 1fr;
-  }
+/* Botones del menú (Catálogo / Mi pedido) */
+.nav-link {
+  cursor: pointer;
+  border-radius: 999px;               /* Forma de píldora */
+  border: 1px solid #1f2937;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  background: transparent;
+  color: #e5e7eb;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
-/* Sections */
-.products-section h2,
-.sidebar h2 {
-  margin-top: 0;
-  margin-bottom: 12px;
+/* Efecto hover sobre las pestañas */
+.nav-link:hover {
+  border-color: #4b5563;
 }
 
-/* Product grid */
+/* Pestaña activa (la vista visible) */
+.nav-link-active {
+  background: #f97316;   /* Naranja */
+  border-color: #f97316;
+  color: #0b1120;
+}
+
+/* Badge (circulito rojo con cantidad de productos) */
+.nav-badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #ef4444;    /* Rojo */
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* ============================
+   SECCIÓN HERO (Bienvenida)
+   ============================ */
+
+.hero {
+  border-bottom: 1px solid #111827;
+  background: radial-gradient(circle at top left, #1d283a, #020617);
+  padding: 24px 16px;
+}
+
+/* Contenedor interno centrado */
+.hero-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Título del hero */
+.hero h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+
+/* Párrafo descriptivo del hero */
+.hero p {
+  margin: 0 0 10px;
+  color: #d1d5db;
+  max-width: 520px;
+  font-size: 14px;
+}
+
+/* Lista de puntos destacados (✔ ...) */
+.hero-highlights {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: #e5e7eb;
+}
+
+.hero-highlights li {
+  margin-bottom: 4px;
+}
+
+
+/* ============================
+   CONTENEDOR DE VISTAS (MAIN)
+   ============================ */
+
+/* Contenedor general de las vistas (Catálogo / Mi pedido) */
+.views {
+  max-width: 1200px;
+  margin: 0 auto 40px;
+  padding: 24px 16px;
+}
+
+/* Cada "view" es una pantalla distinta */
+.view {
+  display: none;   /* Por defecto ocultas */
+}
+
+/* View visible (la pestaña seleccionada) */
+.view.active-view {
+  display: block;
+}
+
+/* Encabezado de cada sección (Catálogo, Mi pedido) */
+.section-header {
+  margin-bottom: 16px;
+}
+
+.section-header h2 {
+  margin: 0;
+}
+
+/* Subtítulo bajo el título de la sección */
+.section-subtitle {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+
+/* ============================
+   CATÁLOGO DE PRODUCTOS
+   ============================ */
+
+/* Grid de tarjetas de productos */
 .product-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 16px;
 }
 
+/* Tarjeta individual de producto */
 .product-card {
   background: #020617;
   border-radius: 15px;
@@ -86,40 +222,43 @@ body {
   gap: 8px;
 }
 
-/* 📌 FIX de imágenes — versión corregida */
+/* Contenedor de la imagen del producto
+   -> Ahora todas las imágenes tienen el mismo formato 3:4
+      y un pequeño padding interno. */
 .product-image-wrapper {
   width: 100%;
-  height: 160px;        /* Ajusta este valor si las quieres más pequeñas o grandes */
+  aspect-ratio: 3 / 4;      /* Todas las fotos usan el mismo alto/ancho visual */
   border-radius: 10px;
   overflow: hidden;
-  background: #020617;
+  background: #020617;      /* Fondo oscuro detrás de la imagen */
+  padding: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
+/* Imagen del producto (centrada y ajustada) */
 .product-image {
-  max-height: 100%;
-  max-width: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;    /* Esto evita recortes y hace que se vea completa */
+  width: 100%;
+  height: 100%;
+  object-fit: contain;      /* Ajusta la botella sin deformarla ni cortarla */
   display: block;
 }
 
-/* Text */
+/* Nombre del producto */
 .product-name {
   font-size: 15px;
   margin: 4px 0 0;
 }
 
+/* Precio del producto (naranja) */
 .product-price {
   margin: 0;
   color: #f97316;
   font-weight: 600;
 }
 
-/* Controls */
+/* Controles de cantidad + botón Agregar */
 .product-controls {
   display: flex;
   align-items: center;
@@ -127,6 +266,7 @@ body {
   margin-top: 6px;
 }
 
+/* Campo numérico de cantidad */
 .product-controls input[type="number"] {
   width: 60px;
   padding: 4px;
@@ -136,7 +276,11 @@ body {
   color: #e5e7eb;
 }
 
-/* Buttons */
+
+/* ============================
+   BOTONES GENERALES
+   ============================ */
+
 button {
   cursor: pointer;
   border-radius: 8px;
@@ -146,8 +290,9 @@ button {
   font-weight: 500;
 }
 
+/* Botón "Agregar" en el catálogo */
 .add-btn {
-  background: #22c55e;
+  background: #22c55e;   /* Verde */
   color: #022c22;
 }
 
@@ -155,9 +300,10 @@ button {
   filter: brightness(1.1);
 }
 
+/* Botón principal (Enviar pedido por WhatsApp) */
 .primary-btn {
   width: 100%;
-  background: #3b82f6;
+  background: #3b82f6;   /* Azul */
   color: white;
   padding: 10px 14px;
   margin-top: 8px;
@@ -167,13 +313,38 @@ button {
   filter: brightness(1.05);
 }
 
-/* Sidebar (cart + form) */
-.sidebar {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+/* Botón secundario: "Limpiar datos del formulario" */
+.secondary-btn {
+  width: 100%;                 /* Que ocupe el mismo ancho que el botón principal */
+  background: #374151;         /* Gris oscuro */
+  color: #e5e7eb;              /* Texto claro */
+  padding: 8px 14px;
+  margin-top: 6px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
 }
 
+.secondary-btn:hover {
+  filter: brightness(1.05);    /* Ligero efecto al pasar el mouse */
+}
+
+
+/* ============================
+   LAYOUT DE "MI PEDIDO"
+   (Carrito + Formulario)
+   ============================ */
+
+/* Layout de dos columnas: carrito y formulario */
+.order-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 20px;
+}
+
+/* Caja del carrito y caja del formulario */
 .cart-section,
 .order-section {
   background: #020617;
@@ -183,22 +354,37 @@ button {
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
 }
 
+.cart-section h3,
+.order-section h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+
+/* ============================
+   DETALLE DEL CARRITO
+   ============================ */
+
+/* Cada ítem del carrito */
 .cart-item {
   border-bottom: 1px solid #111827;
   padding: 6px 0;
   font-size: 13px;
 }
 
+/* Quitamos borde al último ítem */
 .cart-item:last-child {
   border-bottom: none;
 }
 
+/* Encabezado del ítem: nombre y subtotal */
 .cart-item-header {
   display: flex;
   justify-content: space-between;
   font-weight: 600;
 }
 
+/* Info adicional: cantidad y precio unitario */
 .cart-item-meta {
   display: flex;
   justify-content: space-between;
@@ -207,19 +393,26 @@ button {
   margin-top: 2px;
 }
 
+/* Botón para quitar producto del carrito */
 .remove-btn {
   margin-top: 4px;
-  background: #ef4444;
+  background: #ef4444;  /* Rojo */
   color: white;
   padding: 3px 8px;
   font-size: 11px;
 }
 
+/* Línea del total del carrito */
 .cart-total {
   margin-top: 8px;
 }
 
-/* Form */
+
+/* ============================
+   FORMULARIO DE DATOS
+   ============================ */
+
+/* Cada campo del formulario (label + input/textarea) */
 .form-field {
   display: flex;
   flex-direction: column;
@@ -228,6 +421,7 @@ button {
   font-size: 13px;
 }
 
+/* Campos de texto y textarea */
 input[type="text"],
 textarea {
   border-radius: 8px;
@@ -239,28 +433,61 @@ textarea {
   font-size: 13px;
 }
 
+/* Altura mínima del textarea */
 textarea {
   resize: vertical;
   min-height: 70px;
 }
 
+/* Color de los placeholders */
 input::placeholder,
 textarea::placeholder {
   color: #6b7280;
 }
 
-/* Age warning */
+/* Texto de advertencia de mayoría de edad */
 .age-warning {
   font-size: 11px;
   color: #facc15;
   margin-top: 6px;
 }
 
-/* Footer */
+
+/* ============================
+   FOOTER
+   ============================ */
+
 .footer {
   border-top: 1px solid #111827;
   text-align: center;
   padding: 10px 16px 14px;
   font-size: 12px;
   color: #9ca3af;
+}
+
+
+/* ============================
+   RESPONSIVE (Pantallas pequeñas)
+   ============================ */
+
+/* Cuando el ancho de la pantalla es menor a 900px,
+   las dos columnas se apilan una sobre otra. */
+@media (max-width: 900px) {
+  .order-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Ajustes para pantallas muy pequeñas (celulares) */
+@media (max-width: 640px) {
+  .top-bar-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
 }

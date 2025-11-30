@@ -2,63 +2,200 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Licorera Online</title>
+  <title>Licorera KF · Pedidos en línea</title>
+  <!--
+    La meta viewport hace que el sitio sea responsive
+    y se vea bien en celulares y pantallas pequeñas.
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Archivo de estilos principal -->
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!--
+    HEADER PRINCIPAL
+    Contiene el logo, el nombre de la licorera y el menú de navegación
+    con las pestañas "Catálogo" y "Mi pedido".
+  -->
   <header class="top-bar">
-    <div class="logo-area">
-      <span class="logo-circle">L</span>
-      <div>
-        <h1 class="site-title">Licorera KF</h1>
-        <p class="site-subtitle">Pedidos por WhatsApp · Solo mayores de 18 años</p>
+    <div class="top-bar-inner">
+      <!-- Área del logo y título -->
+      <div class="logo-area">
+        <!--
+          Imagen del logo.
+          Si la imagen local (img/licorera-logo.png) no se carga, se muestra un placeholder.
+          Cambia src="img/licorera-logo.png" por la ruta/nombre de tu logo.
+        -->
+        <img
+          src="img/LG.png"
+          alt="Logo Licorera KF"
+          class="logo-img"
+          onerror="this.src='https://via.placeholder.com/80x80?text=KF';"
+        >
+        <div>
+          <h1 class="site-title">Licorera KF</h1>
+          <p class="site-subtitle">Pedidos por WhatsApp · Solo mayores de 18 años</p>
+        </div>
       </div>
+
+      <!--
+        MENÚ DE NAVEGACIÓN
+        Dos "botones" que actúan como pestañas:
+        - Catálogo (muestra el listado de productos)
+        - Mi pedido (muestra el carrito y el formulario)
+        El atributo data-target indica qué sección del main se va a mostrar.
+      -->
+      <nav class="nav-links">
+        <button class="nav-link nav-link-active" data-target="catalog-view">
+          Catálogo
+        </button>
+        <button class="nav-link" data-target="order-view">
+          Mi pedido
+          <!--
+            Badge que muestra la cantidad total de productos en el carrito.
+            Se actualiza desde app.js.
+          -->
+          <span id="cart-count-badge" class="nav-badge">0</span>
+        </button>
+      </nav>
     </div>
   </header>
 
-  <main class="main-layout">
-    <section class="products-section">
-      <h2>Catálogo de licores</h2>
+  <!--
+    SECCIÓN "HERO"
+    Es una franja de bienvenida con un título, descripción breve
+    y algunos puntos destacados del servicio.
+  -->
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Tu licorera de confianza, directo a la puerta</h2>
+      <p>
+        Explora nuestro catálogo de licores, arma tu carrito y envía tu pedido por WhatsApp en segundos.
+      </p>
+      <ul class="hero-highlights">
+        <li>✔ Entrega a domicilio en la zona definida</li>
+        <li>✔ Pagos contra entrega</li>
+        <li>✔ Servicio exclusivo para mayores de 18 años</li>
+      </ul>
+    </div>
+  </section>
+
+  <!--
+    MAIN CON "VISTAS"
+    Aquí se definen las dos vistas principales:
+    - catalog-view: muestra el listado de productos
+    - order-view: muestra el carrito y el formulario de datos
+    Solo una vista está visible a la vez (controlado por CSS y JS).
+  -->
+  <main class="views">
+    <!-- =========================
+         VISTA: CATÁLOGO
+         ========================= -->
+    <section id="catalog-view" class="view active-view">
+      <!-- Encabezado de la sección de catálogo -->
+      <div class="section-header">
+        <h2>Catálogo de licores</h2>
+        <p class="section-subtitle">Selecciona la cantidad y agrega los productos a tu carrito.</p>
+      </div>
+
+      <!--
+        Contenedor donde JavaScript insertará las tarjetas de productos.
+        El id="product-list" es usado en app.js por la función renderProducts().
+      -->
       <div id="product-list" class="product-grid"></div>
     </section>
 
-    <aside class="sidebar">
-      <section class="cart-section">
-        <h2>Carrito</h2>
-        <div id="cart"></div>
-        <p class="cart-total">
-          <strong>Total:</strong> ₡<span id="cart-total">0</span>
-        </p>
-      </section>
+    <!-- =========================
+         VISTA: MI PEDIDO
+         ========================= -->
+    <section id="order-view" class="view">
+      <!-- Encabezado de la sección de pedido -->
+      <div class="section-header">
+        <h2>Mi pedido</h2>
+        <p class="section-subtitle">Revisa tu carrito y completa los datos de entrega.</p>
+      </div>
 
-      <section class="order-section">
-        <h2>Datos del pedido</h2>
-        <label class="form-field">
-          Nombre:
-          <input type="text" id="customer-name" placeholder="Nombre completo">
-        </label>
+      <!--
+        Layout de la vista de pedido:
+        - A la izquierda: resumen del carrito
+        - A la derecha: formulario para datos del cliente
+      -->
+      <div class="order-layout">
+        <!-- Sección del carrito -->
+        <section class="cart-section">
+          <h3>Carrito</h3>
 
-        <label class="form-field">
-          Teléfono:
-          <input type="text" id="customer-phone" placeholder="Ej: 87642816">
-        </label>
+          <!--
+            Aquí se mostrará el contenido del carrito (productos, cantidades, totales).
+            El id="cart" es usado por la función renderCart() en app.js.
+          -->
+          <div id="cart"></div>
 
-        <label class="form-field">
-          Dirección / Detalles de entrega:
-          <textarea id="customer-address" placeholder="Barrio, referencias, horario, etc."></textarea>
-        </label>
+          <!-- Total a pagar, actualizado desde JavaScript -->
+          <p class="cart-total">
+            <strong>Total:</strong> ₡<span id="cart-total">0</span>
+          </p>
+        </section>
 
-        <button id="send-order-btn" class="primary-btn">Enviar pedido por WhatsApp</button>
+        <!-- Sección del formulario de datos del pedido -->
+        <section class="order-section">
+          <h3>Datos del pedido</h3>
 
-        <p class="age-warning">⚠️ Venta de licor exclusiva para mayores de 18 años.</p>
-      </section>
-    </aside>
+          <!-- Campo Nombre -->
+          <label class="form-field">
+            Nombre:
+            <input type="text" id="customer-name" placeholder="Nombre completo">
+          </label>
+
+          <!-- Campo Teléfono -->
+          <label class="form-field">
+            Teléfono:
+            <input type="text" id="customer-phone" placeholder="Ej: 87642816">
+          </label>
+
+          <!-- Campo Dirección y detalles -->
+          <label class="form-field">
+            Dirección / Detalles de entrega:
+            <textarea
+              id="customer-address"
+              placeholder="Barrio, referencias, horario, etc."
+            ></textarea>
+          </label>
+
+          <!-- Botón para enviar el pedido por WhatsApp -->
+          <button id="send-order-btn" class="primary-btn">
+            Enviar pedido por WhatsApp
+          </button>
+
+          <!--
+            Botón para limpiar únicamente los campos del formulario:
+            nombre, teléfono y dirección.
+            No borra los productos del carrito.
+          -->
+          <button id="clear-form-btn" class="secondary-btn">
+            Limpiar datos del formulario
+          </button>
+
+          <!-- Advertencia de mayoría de edad -->
+          <p class="age-warning">
+            ⚠️ Venta de licor exclusiva para mayores de 18 años.
+          </p>
+        </section>
+      </div>
+    </section>
   </main>
 
+  <!--
+    FOOTER
+    Muestra el año actual y el número de WhatsApp de contacto.
+    El año se llena dinámicamente desde app.js en la función setCurrentYear().
+  -->
   <footer class="footer">
     <p>&copy; <span id="year"></span> Licorera KF · Pedidos al WhatsApp 87642816</p>
   </footer>
 
+  <!-- Archivo de JavaScript principal con la lógica del catálogo, carrito y WhatsApp -->
   <script src="app.js"></script>
 </body>
 </html>
