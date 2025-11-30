@@ -8,10 +8,10 @@
 // - price: precio en colones
 // - image: URL de la imagen
 const products = [
-  { id: 1, name: "Smirnoff 750ml", price: 7500, image: "img/vodka-smirnoff.jpg" },
-  { id: 2, name: "Flor de Caña 1L", price: 12500, image: "img/flor-de-cana.jpg" },
+  { id: 1, name: "Smirnoff 750ml", price: 7500, image: "img/vodka-smirnoff.png" },
+  { id: 2, name: "Flor de Caña 1L", price: 12500, image: "img/flor-de-cana.png" },
   { id: 3, name: "Heineken 6-pack", price: 5500, image: "img/heineken.png" },
-  { id: 4, name: "Hypnotic 1L", price: 30000, image: "img/hpnotiq.jpg" },
+  { id: 4, name: "Hypnotic 1L", price: 30000, image: "img/hpnotiq.png" },
 ];
 
 // Arreglo que representa el carrito de compras.
